@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENFOCATE · Lee con calma, aprende a tu ritmo</title>
+<!-- ÍCONO DE LA PESTAÑA: la foca generada (SVG incrustado) -->
+<link rel="icon" type="image/png" href="iconofinal.png">
+<!-- TIPOGRAFÍAS: Poppins (títulos) y Nunito Sans (texto) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&family=Poppins:wght@500;600&display=swap">
+<!-- ESTILOS -->
+<link rel="stylesheet" href="estilos-e.css">
+</head>
+<body>
+
+<!-- ============ PANTALLA 1: INGRESO ============ -->
+<div id="pantalla-login">
+  <!-- Barra superior: botón para entrar sin registrarse -->
+  <div class="barra-login"><button id="btn-invitado" class="btn btn-claro">Entrar sin registrarme</button></div>
+  <div class="login-grid">
+    <!-- Lado izquierdo: bienvenida con el logo nuevo -->
+    <section class="bienvenida">
+      <div class="logo logo-grande"><img src="loguito.png" alt="Foca leyendo un libro, logo de ENFOCATE" width="150"><span>ENFOCATE</span></div>
+      <h1>Hola, te damos la bienvenida</h1>
+      <p>Aquí leer se hace en pasos pequeños, sin ruido y a tu ritmo. Entra y descubre cómo convertir un texto largo en ideas que sí recuerdas.</p>
+    </section>
+    <!-- Lado derecho: formulario (nombre, edad, contraseña) -->
+    <section class="tarjeta">
+      <h2>Tu cuenta</h2>
+      <div class="pestanas" role="group" aria-label="Tipo de ingreso">
+        <button type="button" id="tab-nuevo" aria-pressed="true">Crear cuenta</button>
+        <button type="button" id="tab-existe" aria-pressed="false">Ya tengo cuenta</button>
+      </div>
+      <form id="form-login">
+        <label for="f-nombre">Nombre de usuario</label>
+        <input id="f-nombre" required maxlength="30" autocomplete="username">
+        <div id="campo-edad"><label for="f-edad">Edad</label>
+        <input id="f-edad" type="number" min="10" max="99"></div>
+        <label for="f-clave">Contraseña</label>
+        <input id="f-clave" type="password" minlength="4" required autocomplete="current-password">
+        <p id="login-msg" class="error" role="alert"></p>
+        <button class="btn" type="submit" id="btn-entrar">Crear cuenta y entrar</button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<!-- ============ APLICACIÓN ============ -->
+<div id="app" hidden>
+  <!-- Barra superior: logo a la izquierda, menú, nivel/puntos, reloj y cerrar sesión -->
+  <header class="barra">
+    <button class="logo logo-barra" data-ir="inicio" aria-label="Ir al inicio"><img src="iconofinalbarra.png" alt="" height="40"><span>ENFOCATE</span></button>
+    <nav class="menu" aria-label="Principal">
+      <button data-ir="aprende">Aprende</button>
+      <button data-ir="leer">Practica leyendo</button>
+      <button data-ir="recursos">Recursos</button>
+    </nav>
+    <div class="estado">
+      <span id="usuario"></span>
+      <span class="xp" title="Nivel y puntos"><span id="nivel">Nv 1</span><i><b id="xp-barra"></b></i><span id="puntos-total">0 pts</span></span>
+      <span id="reloj" title="Tiempo de enfoque">0:00</span>
+      <button id="btn-salir" class="btn-mini">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- VISTA: INICIO (cuadro morado de bienvenida + misiones) -->
+    <section id="vista-inicio" class="vista">
+      <div class="hero">
+        <img src="loguito.png" alt="Foca leyendo, mascota de ENFOCATE">
+        <div><h1 id="hero-titulo"></h1>
+          <p>Hoy vamos a comprender, no a memorizar. Aprende a resumir textos largos que te agobian con tus propias palabras junto a Foki, gana puntos y sube de nivel. ¡Explora y descubre todo lo que puedes lograr!</p>
+        </div>
+      </div>
+      <div class="misiones">
+        <button class="nivel" data-ir="aprende"><img class="nivel-img" src="aprende.avif" alt=""><span class="nivel-titulo">Aprende</span><span>Cursos cortos con técnicas para leer mejor y manejar el estrés cuando te enfretas a los textos.</span></button>
+        <button class="nivel" data-ir="leer"><img class="nivel-img" src="practica.jpeg" alt=""><span class="nivel-titulo">Practica leyendo</span><span>Usa tus propios textos y resúmelos con tus propias palabras paso a paso.</span></button>
+        <button class="nivel" data-ir="recursos"> <img class="nivel-img" src="recursos 3.jpg" alt=""><span class="nivel-titulo">Recursos</span><span>Videos y enlaces de apoyo.</span></button>
+      </div>
+    </section>
+
+    <!-- VISTA: PRACTICA LEYENDO (ingresar texto o PDF) -->
+    <section id="vista-leer" class="vista" hidden>
+      <h1>Practica con tu lectura</h1>
+      <p class="suave">Pega tu texto o sube un PDF. No hay límite de palabras.</p>
+      <label for="texto">Texto</label>
+      <textarea id="texto" rows="10" placeholder="Pega aquí tu lectura…"></textarea>
+      <label for="archivo">O sube un archivo (PDF o TXT)</label>
+      <input id="archivo" type="file" accept=".pdf,.txt">
+      <div class="tiempo">
+  <button id="btn-tiempo" class="btn btn-claro" type="button" aria-expanded="false">Elegir mi propio tiempo</button>
+  <span id="tiempo-caja" hidden><label for="tiempo-min">Minutos para enfocarme:</label><input id="tiempo-min" type="number" min="1" max="120" value="15"></span>
+</div>
+<p id="tiempo-txt" class="suave">Si no eliges, tendrás 15 minutos.</p>
+      <p id="leer-msg" class="error" role="status"></p>
+      <div class="fila">
+        <button id="btn-procesar" class="btn">Procesar y fragmentar</button>
+        <button id="btn-borrar" class="btn btn-claro">Borrar</button>
+      </div>
+    </section>
+
+    <!-- VISTA: LECTURA POR FRAGMENTOS -->
+    <section id="vista-lectura" class="vista" hidden>
+      <p class="suave">Fragmento <span id="frag-num"></span> · Puntos de esta lectura: <strong id="frag-puntos">0</strong> <span id="combo" class="combo" hidden></span></p>
+      <div class="progreso"><div id="frag-barra"></div></div>
+      <article id="frag-texto" class="lectura"></article>
+      <p><strong>Palabras clave:</strong> <span id="claves"></span></p>
+      <label for="resumen-frag">Resume este fragmento con tus propias palabras</label>
+      <textarea id="resumen-frag" rows="4"></textarea>
+      <p id="pista" class="pista" hidden></p>
+      <div class="fila">
+        <button id="btn-pista" class="btn btn-claro">Pista</button>
+        <button id="btn-audio" class="btn btn-claro">Escuchar</button>
+        <button id="btn-limpiar" class="btn btn-claro">Borrar resumen</button>
+        <button id="btn-continuar" class="btn">Continuar</button>
+      </div>
+    </section>
+
+    <!-- VISTA: RESUMEN COMPLETO DEL USUARIO -->
+    <section id="vista-resumen" class="vista" hidden>
+      <h1>Tu resumen completo</h1>
+      <ol id="resumen-lista" class="lectura"></ol>
+      <div class="fila">
+        <button id="btn-audio-resumen" class="btn btn-claro">Escuchar</button>
+        <button id="btn-resumen-sig" class="btn">Continuar</button>
+      </div>
+    </section>
+
+    <!-- VISTA: MENSAJE FINAL, PUNTAJE Y RECOMPENSA -->
+    <section id="vista-final" class="vista centrado" hidden>
+      <div class="premio" id="final-premio"></div>
+      <h1>¡Lo lograste!</h1>
+      <p id="final-msg"></p>
+      <p class="grande"><strong id="final-puntos"></strong> puntos</p>
+      <button id="btn-final" class="btn">Continuar</button>
+    </section>
+
+    <!-- VISTA: APRENDE (niveles) -->
+    <section id="vista-aprende" class="vista" hidden>
+      <h1>Aprende</h1>
+      <p class="suave">Elige un nivel. Los completados cambian de color.</p>
+      <div id="niveles" class="niveles"></div>
+    </section>
+
+    <!-- VISTA: CURSO (se rellena desde enfo.js) -->
+    <section id="vista-curso" class="vista" hidden></section>
+
+    <!-- VISTA: RECURSOS -->
+    <section id="vista-recursos" class="vista" hidden>
+      <h1>Recursos</h1>
+      <h2>Videos de ayuda</h2><div id="videos" class="niveles"></div>
+      <h2>Enlaces de ayuda</h2><ul id="enlaces" class="enlaces"></ul>
+    </section>
+  </main>
+</div>
+
+<!-- MASCOTA ANIMADA: salta al celebrar y guiña un ojo; 3 cm arriba de la esquina derecha -->
+<div id="mascota" aria-live="polite" hidden>
+  <p id="burbuja" class="burbuja"></p>
+  <img id="foca-mascota" src="loguito.png" alt="" width="120">
+</div>
+
+<!-- PAUSA cada 15 min: cuenta regresiva, y al terminar alarma + juego de memoria -->
+<div id="pausa" class="velo" hidden role="alertdialog" aria-labelledby="pausa-t">
+  <div class="tarjeta centrado">
+    <h2 id="pausa-t">Pausa de 2 minutos</h2>
+    <p id="pausa-txt">Levántate, estírate y toma agua.</p>
+    <p id="pausa-reloj" class="grande">2:00</p>
+    <div id="juego" hidden>
+      <div id="memoria" class="memoria"></div>
+      <p id="juego-msg" class="suave"></p>
+    </div>
+      <div class="fila" style="justify-content:center">
+      <button id="btn-saltar" class="btn btn-claro">Saltar pausa y alarma</button>
+      <button id="btn-pausa" class="btn" hidden>Volver a enfocarme</button>
+    </div>
+  </div>
+</div>
+<div id="reto" class="velo" hidden role="dialog" aria-labelledby="reto-t">
+  <div class="tarjeta centrado"><h2 id="reto-t">Tu reto</h2><p id="reto-txt"></p><button id="btn-reto-ok" class="btn">¡Vamos!</button></div>
+</div>
+<div id="fin" class="velo" hidden role="alertdialog" aria-labelledby="fin-t">
+  <div class="tarjeta centrado"><h2 id="fin-t">¡Se acabó el tiempo!</h2><p id="fin-txt"></p><p class="grande"><strong id="fin-pts"></strong></p>
+    <div class="fila" style="justify-content:center"><button id="btn-fin-saltar" class="btn btn-claro">Saltar alarma</button><button id="btn-fin-ok" class="btn">Continuar</button></div></div>
+</div>
+
+<!-- LIBRERÍA PDF.js (leer PDFs) y LÓGICA -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="enfo.js"></script>
+</body>
+</html>

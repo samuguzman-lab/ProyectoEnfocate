@@ -1,0 +1,103 @@
+/* ===== 1. VARIABLES: paleta y fuentes (sin cambios de color) ===== */
+:root{
+  --morado:#77718b; --lila:#A990d2; --fondo:#f7f5fa;
+  --texto:#3f3a54;              /* morado oscuro para que el texto se lea bien */
+  --titulos:'Poppins',sans-serif; --cuerpo:'Nunito Sans',sans-serif;
+}
+/* ===== 2. BASE ===== */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--cuerpo);font-size:1.15rem;line-height:1.7}
+h1,h2,h3,.logo{font-family:var(--titulos);color:var(--morado);line-height:1.25}
+h1{font-size:2rem;font-weight:600}h2{font-size:1.4rem;font-weight:500}
+label{display:block;margin:1rem 0 .3rem;font-weight:600}
+input,textarea{width:100%;font:inherit;padding:.7rem;border:2px solid var(--lila);border-radius:12px;background:#fff;color:var(--texto)}
+:focus-visible{outline:3px solid var(--morado);outline-offset:2px}
+.suave{color:var(--morado)}.error{color:#a33a5b;min-height:1.5rem}
+.centrado{text-align:center}.grande{font-size:1.6rem}
+/* ===== 3. BOTONES (efecto "presionar" tipo videojuego) ===== */
+.btn{font:600 1rem var(--titulos);background:var(--morado);color:#fff;border:0;border-radius:999px;padding:.8rem 1.6rem;cursor:pointer;box-shadow:0 4px 0 #4f4a63;transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#625c77}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4f4a63}
+.btn-claro{background:var(--lila);color:#2f2a40;box-shadow:0 4px 0 #8369ad}.btn-claro:hover{background:#9a7fc8}
+.btn-claro:active{box-shadow:0 1px 0 #8369ad}
+.fila{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}
+/* ===== 4. LOGO ===== */
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:600;letter-spacing:.06em;background:none;border:0;cursor:pointer}
+.logo img{display:block}
+.logo-grande{font-size:2.4rem}.logo-barra{font-size:1.3rem}
+/* ===== 5. PANTALLA DE INGRESO ===== */
+.barra-login{display:flex;justify-content:flex-end;padding:1rem 2rem}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;max-width:1100px;margin:1rem auto;padding:0 2rem}
+.bienvenida p{font-size:1.3rem;max-width:30ch}
+.tarjeta{background:#fff;border-radius:24px;padding:2rem;box-shadow:0 8px 30px rgba(119,113,139,.18)}
+.pestanas{display:flex;gap:.5rem;margin:.5rem 0}
+.pestanas button{flex:1;font:500 1rem var(--titulos);padding:.6rem;border:2px solid var(--lila);background:#fff;color:var(--morado);border-radius:999px;cursor:pointer}
+.pestanas button[aria-pressed=true]{background:var(--lila);color:#2f2a40}
+/* ===== 6. BARRA SUPERIOR ===== */
+.barra{display:flex;align-items:center;gap:1.2rem;padding:.6rem 1.5rem;background:#fff;border-bottom:3px solid var(--lila);flex-wrap:wrap}
+.menu{display:flex;gap:.4rem;flex:1;flex-wrap:wrap}
+.menu button{font:500 1.05rem var(--titulos);background:none;border:0;color:var(--morado);padding:.5rem 1rem;border-radius:999px;cursor:pointer}
+.menu button[aria-current=page]{background:var(--lila);color:#2f2a40}
+.estado{display:flex;align-items:center;gap:.8rem;font-size:.95rem;color:var(--morado);flex-wrap:wrap}
+.xp{display:inline-flex;align-items:center;gap:.4rem;background:var(--fondo);border:2px solid var(--lila);border-radius:99px;padding:.1rem .7rem;font-weight:600}
+.xp i{display:block;width:60px;height:8px;background:#e4dff0;border-radius:9px;overflow:hidden}
+.xp b{display:block;height:100%;width:0;background:var(--lila);transition:width .4s}
+.btn-mini{font:500 .85rem var(--titulos);background:none;border:2px solid var(--lila);color:var(--morado);border-radius:99px;padding:.2rem .8rem;cursor:pointer}
+/* ===== 7. CONTENIDO ===== */
+main{max-width:800px;margin:0 auto;padding:2rem 1.2rem 8rem}
+.lectura{background:#fff;border-left:6px solid var(--lila);border-radius:12px;padding:1.2rem 1.5rem;line-height:1.9;max-width:68ch}
+.lectura mark{background:#e3d7f5;color:var(--texto);border-radius:6px;padding:0 .2rem;font-weight:600}
+.progreso{height:12px;background:#e4dff0;border-radius:99px;overflow:hidden;margin:.5rem 0 1.2rem}
+.progreso div{height:100%;width:0;background:linear-gradient(90deg,var(--lila),var(--morado));transition:width .4s}
+.clave{display:inline-block;background:#e9e1f6;border-radius:99px;padding:0 .8rem;margin:0 .3rem .3rem 0}
+.pista{background:#ece6f7;border-radius:12px;padding:.8rem 1rem}
+.combo{display:inline-block;background:var(--lila);color:#2f2a40;border-radius:99px;padding:0 .8rem;font-weight:600}
+/* ===== 8. INICIO: CUADRO MORADO DE BIENVENIDA ===== */
+.hero{display:flex;align-items:center;gap:1.5rem;background:var(--morado);color:#fff;border-radius:28px;padding:1.8rem;box-shadow:0 8px 0 #4f4a63}
+.hero img{width:170px;max-width:30vw;background:#f7f5fa;border-radius:22px;padding:.5rem}
+.hero h1{color:#fff;margin:0 0 .4rem}.hero p{margin:0}
+.misiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+/* ===== 9. NIVELES / CURSOS ===== */
+.niveles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.nivel{display:flex;flex-direction:column;gap:.4rem;text-align:left;font:inherit;background:#fff;border:3px solid var(--lila);border-radius:20px;padding:1.2rem;cursor:pointer;color:var(--texto);text-decoration:none;transition:transform .15s}
+.nivel:hover{transform:translateY(-4px)}
+.nivel.completo{background:var(--lila);border-color:var(--morado)}
+.nivel-emoji{font-size:2.4rem}.nivel-titulo{font:600 1.1rem var(--titulos)}
+.nivel-img{width:100%;height:170px;object-fit:contain;background:var(--fondo);border-radius:12px;margin-bottom:.4rem}
+.opcion{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--lila);border-radius:14px;padding:.8rem 1rem;margin:.5rem 0;cursor:pointer;color:var(--texto)}
+.opcion.ok{background:#d8efe0;border-color:#4d9a6b}.opcion.mal{background:#f5dce4;border-color:#a33a5b}
+.premio{font-size:5rem}
+.enlaces{padding-left:1.2rem}.enlaces a{color:var(--morado)}
+/* ===== 10. MASCOTA ANIMADA (3 cm sobre la esquina inferior derecha) ===== */
+#mascota{position:fixed;right:1rem;bottom:3cm;display:flex;align-items:center;gap:.5rem;z-index:5}
+.burbuja{margin:0;background:#fff;border:2px solid var(--lila);border-radius:16px;padding:.5rem .9rem;max-width:260px;opacity:0;transition:opacity .3s}
+.burbuja.visible{opacity:1}
+#foca-mascota{animation:flota 3s ease-in-out infinite;mix-blend-mode:multiply}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.ojo-d{transform-box:fill-box;transform-origin:center;animation:guino 5s infinite}
+@keyframes guino{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+#foca-mascota.celebra{animation:salta 1.2s ease-out}
+@keyframes salta{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-60px) rotate(-12deg) scale(1.15)}50%{transform:translateY(0) rotate(0)}70%{transform:translateY(-30px) rotate(10deg)}100%{transform:translateY(0)}}
+#foca-mascota.celebra .ojo-d{animation:none;transform:scaleY(.1)}
+/* ===== 11. PAUSA Y JUEGO DE MEMORIA ===== */
+.velo{position:fixed;inset:0;background:rgba(63,58,84,.6);display:grid;place-items:center;z-index:10;overflow:auto;padding:1rem}
+.memoria{display:grid;grid-template-columns:repeat(4,72px);gap:.6rem;justify-content:center;margin:1rem 0}
+.carta{height:72px;font-size:0;border:3px solid var(--morado);border-radius:14px;background:var(--lila);cursor:pointer;color:transparent;transition:transform .2s}
+.carta.abierta,.carta.par{background:#fff;font-size:2rem}
+.carta.par{border-color:#4d9a6b}
+/* ===== 12. RESPONSIVO Y MOVIMIENTO REDUCIDO ===== */
+@media(max-width:800px){.login-grid{grid-template-columns:1fr}.hero{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.video-portada{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.video-portada img{width:100%;height:100%;object-fit:cover;display:block}
+.video-play{position:absolute;inset:0;margin:auto;width:56px;height:40px;background:rgba(0,0,0,.7);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
+
+.paso-img{display:block;margin:0 auto 1rem;max-width:260px;max-height:200px;border-radius:16px}
+
+.explica,#c-fb:not(:empty){background:rgba(169,144,210,.22);border:2px solid rgba(169,144,210,.55);border-bottom:4px solid var(--lila);border-radius:14px;padding:.8rem 1rem}
+.tiempo{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin-top:1rem}
+.tiempo label{display:inline;margin:0 .5rem 0 0}.tiempo input{width:90px}
+
+.explica{background:rgba(169,144,210,.22);border:2px solid rgba(169,144,210,.55);border-bottom:4px solid var(--lila);border-radius:14px;padding:.8rem 1rem}

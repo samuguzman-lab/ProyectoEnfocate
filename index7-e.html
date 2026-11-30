@@ -142,7 +142,7 @@
       <div id="niveles" class="niveles"></div>
     </section>
 
-    <!-- VISTA: CURSO (se rellena desde enfo.js) -->
+    <!-- VISTA: CURSO  -->
     <section id="vista-curso" class="vista" hidden></section>
 
     <!-- VISTA: RECURSOS -->
@@ -154,7 +154,7 @@
   </main>
 </div>
 
-<!-- MASCOTA ANIMADA: salta al celebrar y guiña un ojo; 3 cm arriba de la esquina derecha -->
+<!-- MASCOTA ANIMADA: salta al celebrar  -->
 <div id="mascota" aria-live="polite" hidden>
   <p id="burbuja" class="burbuja"></p>
   <img id="foca-mascota" src="loguito.png" alt="" width="120">
@@ -174,6 +174,17 @@
       <button id="btn-saltar" class="btn btn-claro">Saltar pausa y alarma</button>
       <button id="btn-pausa" class="btn" hidden>Volver a enfocarme</button>
     </div>
+  </div>
+</div>
+<!-- MICRO-CHEQUEO: pregunta rápida de recuerdo activo después de cada fragmento -->
+<div id="chequeo" class="velo" hidden role="dialog" aria-labelledby="chequeo-t">
+  <div class="tarjeta">
+    <h2 id="chequeo-t">Micro-chequeo</h2>
+    <p class="suave">Completa la idea sin mirar el texto.</p>
+    <p id="chequeo-frase" class="chequeo-frase"></p>
+    <div id="chequeo-op"></div>
+    <p id="chequeo-fb" class="explica" role="status" hidden></p>
+    <button id="btn-chequeo-sig" class="btn" hidden>Seguir</button>
   </div>
 </div>
 <div id="reto" class="velo" hidden role="dialog" aria-labelledby="reto-t">

@@ -83,7 +83,7 @@ const alarmaOn = () => { alarmaOff(); sfx.alarma(); alarmaId = setInterval(sfx.a
 const alarmaOff = () => { clearInterval(alarmaId); alarmaId = null; };
 document.addEventListener('click', e => { if (e.target.closest('button')) sfx.click(); });
 
-/* ===================== 4. VOZ CÁLIDA Y CERCANA ===================== */
+/* ===================== 4. VOZ ===================== */
 let voces = [];
 if ('speechSynthesis' in window) { voces = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { voces = speechSynthesis.getVoices(); }; }
 function mejorVoz() { // elige la voz en español más natural y femenina disponible
@@ -217,7 +217,7 @@ async function gemini(prompt) { // llamada genérica a Gemini que devuelve JSON
   return JSON.parse((await r.json()).candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
 }
 const fragmentarGemini = t => gemini('Divide este texto académico en fragmentos de 150 a 200 palabras, sin cambiar su contenido, de lo general a lo particular. Para cada fragmento da de 3 a 5 palabras clave SUSTANCIALES (conceptos sin los cuales la idea pierde sentido). Responde SOLO un JSON: [{"texto":"...","palabras_clave":["..."],"pista":"consejo breve para resumir sin dar el resumen"}]. Texto:\n' + t);
-// NOTA: una clave en el navegador puede verla cualquiera; en producción usa un servidor intermedio.
+
 
 /* ===================== 10. REVISIÓN DEL RESUMEN (concordancia y ortografía) ===================== */
 const toks = t => (norm(t).match(/[a-z]{4,}/g) || []).filter(w => !PARADA.has(w));
@@ -299,8 +299,8 @@ $('#btn-continuar').onclick = async () => {
   const nr = norm(r), usadas = f.palabras_clave.filter(k => nr.includes(norm(k).slice(0, 5))).length, err = (v.ortografia || []).length;
   L.combo++; let g = 10 + Math.min(usadas, 3) * 5 + Math.min(L.combo - 1, 3) * 3; g = Math.max(5, g - err * 2);
   L.pts += g; L.res.push(r); detenerVoz(); sfx.acierto(); sumar(g);
-  let msg = azar(FELICITACIONES) + ' +' + g + ' puntos'; if (err) msg += '. Ojo con: ' + v.ortografia.slice(0, 3).map(o => o.mal + ' → ' + o.bien).join(', ');
-  decir(msg, true); L.i++; L.i < L.frag.length ? pintarFragmento() : pintarResumen();
+   let msg = azar(FELICITACIONES) + ' +' + g + ' puntos'; if (err) msg += '. Ojo con: ' + v.ortografia.slice(0, 3).map(o => o.mal + ' → ' + o.bien).join(', ');
+  decir(msg, true); microChequeo();
 };
 
 /* ===================== 13. RESUMEN FINAL, PUNTAJE Y RECOMPENSA ===================== */
@@ -412,4 +412,60 @@ function terminarReto(aTiempo) { // aTiempo = true: terminó todos los fragmento
 $('#btn-fin-saltar').onclick = () => alarmaOff();
 $('#btn-fin-ok').onclick = () => { alarmaOff(); $('#fin').hidden = true; L.res.length ? pintarResumen() : mostrar('inicio'); };
 $('#btn-saltar').onclick = () => $('#btn-pausa').click();
+
+/* ===================== 19. MICRO-CHEQUEO DE RECUERDO ACTIVO ===================== */
+function avanzar() { // pasa al siguiente fragmento o al resumen
+  L.i++; if (L.i < L.frag.length) pintarFragmento(); else { if (reto && reto.activo) terminarReto(true); pintarResumen(); }
+}
+function crearChequeo(f) { // arma una frase del fragmento con una palabra clave tapada y 3 opciones
+  const ks = (f.palabras_clave || []).filter(k => k.length >= 5).sort(() => Math.random() - .5);
+  const pool = [].concat(...L.frag.map(x => x.palabras_clave || []));
+  for (const k of ks) {
+    const st = norm(k).slice(0, 5);
+    const frase = (f.texto.match(/[^.!?]+[.!?]?/g) || []).map(s => s.trim()).find(s => norm(s).includes(st) && s.split(/\s+/).length >= 6 && s.length <= 260);
+    if (!frase) continue;
+    const palabra = frase.split(/\s+/).find(w => norm(w.replace(/[^\p{L}]/gu, '')).startsWith(st)); if (!palabra) continue;
+    const limpia = palabra.replace(/[^\p{L}]/gu, ''), correcta = limpia.toLowerCase();
+    const malas = [...new Set(pool.map(p => p.toLowerCase()).filter(p => norm(p).slice(0, 5) !== st))].sort(() => Math.random() - .5).slice(0, 2);
+    ['concepto', 'proceso', 'resultado', 'método'].forEach(g => { if (malas.length < 2 && !malas.includes(g)) malas.push(g); });
+    return { frase: frase.replace(palabra, palabra.replace(limpia, '_____')), correcta, opciones: [correcta, ...malas].sort(() => Math.random() - .5) };
+  }
+  return null; // si no se puede armar la pregunta, se omite
+}
+let chq = null;
+function microChequeo() {
+  chq = crearChequeo(L.frag[L.i]); if (!chq) { avanzar(); return; }
+  $('#chequeo-frase').textContent = chq.frase;
+  $('#chequeo-op').innerHTML = chq.opciones.map((o, i) => '<button class="opcion" data-i="' + i + '">' + esc(o) + '</button>').join('');
+  $('#chequeo-fb').hidden = true; $('#btn-chequeo-sig').hidden = true; $('#chequeo').hidden = false;
+  $$('#chequeo-op .opcion').forEach(b => b.onclick = () => responderChequeo(b));
+}
+function responderChequeo(b) {
+  if (!$('#btn-chequeo-sig').hidden) return; // ya respondió
+  const ok = norm(b.textContent) === norm(chq.correcta);
+  $$('#chequeo-op .opcion').forEach(x => { if (norm(x.textContent) === norm(chq.correcta)) x.classList.add('ok'); });
+  if (ok) { sumar(5); L.pts += 5; sfx.moneda(); decir('¡Recordaste la idea! +5 puntos', true); $('#chequeo-fb').textContent = '¡Correcto! Recuperar la idea sin mirar el texto fortalece tu memoria.'; }
+  else { b.classList.add('mal'); sfx.error(); decir('Casi. Ya lo repasaste, eso también ayuda.'); $('#chequeo-fb').textContent = 'La palabra era «' + chq.correcta + '». Equivocarse ayuda a recordar mejor, y aquí no quita puntos.'; }
+  $('#chequeo-fb').hidden = false; $('#btn-chequeo-sig').hidden = false;
+}
+$('#btn-chequeo-sig').onclick = () => { $('#chequeo').hidden = true; avanzar(); };
+const terminarRetoBase = terminarReto; // si el tiempo se acaba mientras responde, se cierra el micro-chequeo
+terminarReto = function (aTiempo) { $('#chequeo').hidden = true; terminarRetoBase(aTiempo); };
+
+/* ===================== 20. AUTOEVALUACIÓN METACOGNITIVA (fatiga y claridad) ===================== */
+let auto = { fatiga: 0, claridad: 0, hecho: false };
+$$('#autoeval .escala button').forEach(b => b.onclick = () => {
+  const g = b.parentElement.dataset.escala; auto[g] = +b.dataset.v;
+  $$('#autoeval [data-escala="' + g + '"] button').forEach(x => x.classList.toggle('sel', x === b));
+  if (!(auto.fatiga && auto.claridad)) return;
+  const dato = { fecha: new Date().toISOString().slice(0, 10), fatiga: auto.fatiga, claridad: auto.claridad, fragmentos: L.res.length };
+  U.autoeval = U.autoeval || [];
+  if (auto.hecho) U.autoeval[U.autoeval.length - 1] = dato; // si cambia una respuesta, se actualiza sin repetir puntos
+  else { U.autoeval.push(dato); auto.hecho = true; sumar(5); sfx.moneda(); decir('Gracias por contarlo. +5 puntos', true); }
+  guardar();
+  $('#autoeval-msg').textContent = auto.fatiga >= 4 ? 'Gracias. Estás cansado: toma una pausa antes de seguir.' : 'Gracias por contarlo, así aprendes a conocerte.';
+});
+$('#btn-final').addEventListener('click', () => { // al salir, la escala queda lista para la próxima sesión
+  auto = { fatiga: 0, claridad: 0, hecho: false }; $$('#autoeval button').forEach(x => x.classList.remove('sel')); $('#autoeval-msg').textContent = '';
+});
 

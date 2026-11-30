@@ -101,3 +101,10 @@ main{max-width:800px;margin:0 auto;padding:2rem 1.2rem 8rem}
 .tiempo label{display:inline;margin:0 .5rem 0 0}.tiempo input{width:90px}
 
 .explica{background:rgba(169,144,210,.22);border:2px solid rgba(169,144,210,.55);border-bottom:4px solid var(--lila);border-radius:14px;padding:.8rem 1rem}
+
+.chequeo-frase{font-size:1.25rem;line-height:1.8}
+.autoeval{background:#fff;border:2px solid var(--lila);border-radius:20px;padding:1rem 1.2rem;margin:1.2rem auto;max-width:520px}
+.escala{display:flex;justify-content:center;gap:.5rem;margin:.3rem 0 .8rem}
+.escala button{font-size:1.8rem;width:56px;height:56px;border:3px solid var(--lila);border-radius:50%;background:#fff;cursor:pointer}
+.escala button.sel{background:var(--lila);transform:scale(1.1)}
+#mascota{z-index:20}
